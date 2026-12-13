@@ -37,7 +37,11 @@
 //   already handles the "update available" UX.
 
 const CACHE_VERSION = "v1"; // stamped by the Pages workflow (bundle hash)
-const CACHE_NAME = `ocs-app-${CACHE_VERSION}`;
+// Cache Storage is shared by every application on this origin. Encode the
+// complete scope, including its path, so nested CAD installations remain
+// independent. Older unscoped ocs-app-* caches cannot be safely attributed.
+const CACHE_PREFIX = `ocs-app:${encodeURIComponent(self.registration.scope)}:`;
+const CACHE_NAME = CACHE_PREFIX + CACHE_VERSION;
 const SHELL_URL = new URL("./", self.registration.scope);
 
 self.addEventListener("install", (event) => {
@@ -51,7 +55,7 @@ self.addEventListener("install", (event) => {
 });
 
 self.addEventListener("activate", (event) => {
-  // Delete every cache from previous versions, then start controlling pages
+  // Delete only this installation's obsolete caches, then start controlling pages
   // that loaded before this worker was ready, so the current visit's requests
   // are captured without needing a reload.
   event.waitUntil(
@@ -59,7 +63,7 @@ self.addEventListener("activate", (event) => {
       const names = await caches.keys();
       await Promise.all(
         names
-          .filter((name) => name !== CACHE_NAME)
+          .filter((name) => name.startsWith(CACHE_PREFIX) && name !== CACHE_NAME)
           .map((name) => caches.delete(name)),
       );
       await self.clients.claim();
