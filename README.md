@@ -27,7 +27,11 @@
   <img src="assets/logo.svg" width="112" alt="Open CAD Studio logo">
 </p>
 
-<h1 align="center">Open CAD Studio</h1>
+<h1 align="center">OpenVietCAD · Open CAD Studio</h1>
+
+[Bản đồ mã nguồn OpenViệt CAD](docs/ban-do-ma-nguon.md) · [Desktop and web](docs/native-vs-web.md) · [OpenViệt web packaging](https://github.com/nguyentrieu210/OpenViet-Framework/blob/main/deploy/service-apps/Dockerfile.cad)
+
+This repository contains the [Open CAD Studio](https://github.com/HakanSeven12/OpenCADStudio) source used for OpenViệt CAD. The Cargo package and executable retain the name `OpenCADStudio`. Release badges, download links and project statistics pointing to HakanSeven12 refer to the upstream project. See [LICENSE](LICENSE) and [third-party notices](THIRD_PARTY.md).
 
 <p align="center">
   Open-source 2D drafting and 3D modeling for desktop and web, built with Rust.
